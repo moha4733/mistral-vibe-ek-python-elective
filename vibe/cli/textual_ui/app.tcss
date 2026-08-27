@@ -1430,11 +1430,9 @@ NarratorStatus {
 }
 
 .banner-chat {
-    /* Pinned so the parent never renders the braille grid just to size it.
-       Braille output is a constant 3 rows (ceil(HEIGHT/4), HEIGHT=12) by
-       11 cols (ceil(WIDTH/2), WIDTH=22); see petit_chat.py / braille_renderer.py. */
-    width: 12;
-    height: 3;
+    /* ASCII art shark: 10 lines tall, 25 characters wide. */
+    width: 25;
+    height: 10;
 }
 
 #banner-info {
@@ -1485,8 +1483,8 @@ NarratorStatus {
 
 .petit-chat {
     color: $foreground;
-    width: 12;
-    height: 3;
+    width: 25;
+    height: 10;
 }
 
 .whats-new-message {
