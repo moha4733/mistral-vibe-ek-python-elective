@@ -14,6 +14,7 @@ import sys
 from typing import TYPE_CHECKING
 
 from vibe import __version__
+from vibe.cli._prompt_presets import PROMPT_PRESET_NAMES
 
 # Anything heavier than argparse is imported inside the functions below, after
 # argument parsing, so that --help/--version don't pay for the config stack
@@ -56,6 +57,12 @@ def parse_arguments() -> argparse.Namespace:
         help="Run in programmatic mode: send prompt, output response, and exit. "
         "Tool approval follows the selected --agent (or 'default_agent' config); "
         "pass --auto-approve or --yolo to allow all tool calls.",
+    )
+    parser.add_argument(
+        "--prompt-preset",
+        choices=PROMPT_PRESET_NAMES,
+        metavar="NAME",
+        help="Apply a reusable prompt preset to the initial prompt.",
     )
     parser.add_argument(
         "--max-turns",

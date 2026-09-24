@@ -10,6 +10,7 @@ from pydantic import ValidationError
 from rich import print as rprint
 
 from vibe import __version__
+from vibe.cli._prompt_presets import apply_prompt_preset
 from vibe.cli.session_exit import print_session_resume_message
 from vibe.cli.terminal_detect import detect_terminal
 from vibe.cli.update_notifier import (
@@ -144,7 +145,9 @@ def _run_programmatic_mode(args: argparse.Namespace, stdin_prompt: str | None) -
         run_programmatic,
     )
 
-    programmatic_prompt = args.prompt or stdin_prompt
+    programmatic_prompt = apply_prompt_preset(
+        args.prompt or stdin_prompt, getattr(args, "prompt_preset", None)
+    )
     if not programmatic_prompt:
         print("Error: No prompt provided for programmatic mode", file=sys.stderr)
         sys.exit(1)
@@ -256,7 +259,10 @@ def _run_interactive_mode(
             history_file=HISTORY_FILE.path,
             update_cache_repository=update_cache_repository,
             startup=StartupOptions(
-                initial_prompt=args.initial_prompt or stdin_prompt,
+                initial_prompt=apply_prompt_preset(
+                    args.initial_prompt or stdin_prompt,
+                    getattr(args, "prompt_preset", None),
+                ),
                 teleport_on_start=args.teleport,
                 show_resume_picker=args.resume is True,
                 is_resuming_session=(

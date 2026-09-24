@@ -634,6 +634,7 @@ Tool, skill, and agent names support three matching modes:
 ```
 vibe [PROMPT]                       # Start interactive session with optional prompt
 vibe -p TEXT / --prompt TEXT         # Programmatic mode using `default_agent`, one-shot, exit
+vibe --prompt-preset NAME [PROMPT]   # Add analyst, code-reviewer, test-expert, or technical-writer instructions to the initial prompt
 vibe -p TEXT --auto-approve          # Programmatic mode with all tool calls approved
 vibe -p TEXT --agent lean --yolo      # Lean mode with all tool calls approved
 vibe --agent NAME                   # Select agent profile (falls back to `default_agent` config)
